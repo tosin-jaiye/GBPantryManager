@@ -223,7 +223,7 @@ This project is licensed under the MIT License.
 
 ## Author
 
-**Goodluck Obi**
+**Goodluck Badewole**
 - GitHub: [@Goodluck07](https://github.com/Goodluck07)
 
 ---
