@@ -5,14 +5,25 @@ import { auth } from '../firebase';
 import AddItemForm from '../src/AddItemForm';
 import PantryList from '../src/PantryList';
 import PantryHistory from '../src/PantryHistory';
-import styles from '../styles/Pantry.module.css';
-import { Button, Dialog, DialogTitle, DialogContent, DialogActions, Typography } from '@mui/material';
+import {
+  Button,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Typography,
+  AppBar,
+  Toolbar,
+  Container,
+  Box,
+  IconButton,
+} from '@mui/material';
+import { ExitToApp as ExitIcon } from '@mui/icons-material';
 
 const Pantry = () => {
   const router = useRouter();
   const [refresh, setRefresh] = useState(false);
   const [currentItem, setCurrentItem] = useState(null);
-  const [isFormOpen, setIsFormOpen] = useState(false);
   const [openDialog, setOpenDialog] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
 
@@ -22,12 +33,10 @@ const Pantry = () => {
 
   const handleEdit = (item) => {
     setCurrentItem(item);
-    setIsFormOpen(true);
   };
 
   const handleCloseForm = () => {
     setCurrentItem(null);
-    setIsFormOpen(false);
   };
 
   const handleSignOutClick = () => {
@@ -55,24 +64,55 @@ const Pantry = () => {
   };
 
   return (
-    <div className={styles.container}>
-      <header className={styles.header}>
-        <button onClick={handleSignOutClick} className={styles.signOutButton}>
-          Sign Out
-        </button>
-        <h1>Online Pantry Manager</h1>
-      </header>
-      <main className={styles.mainContent}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <AppBar position="static" elevation={2}>
+        <Toolbar>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+            GB Pantry Manager
+          </Typography>
+          <IconButton
+            color="inherit"
+            onClick={handleSignOutClick}
+            edge="end"
+            sx={{ ml: 2 }}
+            aria-label="sign out"
+          >
+            <ExitIcon />
+          </IconButton>
+        </Toolbar>
+      </AppBar>
+
+      <Container maxWidth="lg" sx={{ py: 4, flex: 1 }}>
         <AddItemForm onAdd={handleAdd} currentItem={currentItem} onClose={handleCloseForm} />
         <PantryList key={refresh} onEdit={handleEdit} />
-        <Button variant="contained" color="secondary" onClick={toggleHistory}>
-          {showHistory ? 'Hide History' : 'Show History'}
-        </Button>
+        <Box sx={{ mt: 3, textAlign: 'center' }}>
+          <Button
+            variant="contained"
+            color="secondary"
+            onClick={toggleHistory}
+            size="large"
+          >
+            {showHistory ? 'Hide History' : 'Show History'}
+          </Button>
+        </Box>
         {showHistory && <PantryHistory />}
-      </main>
-      <footer className={styles.footer}>
-        <p>&copy; GB Pantry Manager</p>
-      </footer>
+      </Container>
+
+      <Box
+        component="footer"
+        sx={{
+          py: 2,
+          px: 2,
+          mt: 'auto',
+          backgroundColor: 'primary.main',
+          color: 'white',
+          textAlign: 'center',
+        }}
+      >
+        <Typography variant="body2">
+          &copy; {new Date().getFullYear()} GB Pantry Manager
+        </Typography>
+      </Box>
 
       <Dialog open={openDialog} onClose={handleDialogClose}>
         <DialogTitle>Confirm Sign Out</DialogTitle>
@@ -80,15 +120,15 @@ const Pantry = () => {
           <Typography>Are you sure you want to sign out?</Typography>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleDialogClose} color="primary">
+          <Button onClick={handleDialogClose} color="inherit">
             Cancel
           </Button>
-          <Button onClick={handleSignOut} color="secondary">
+          <Button onClick={handleSignOut} variant="contained" color="error">
             Sign Out
           </Button>
         </DialogActions>
       </Dialog>
-    </div>
+    </Box>
   );
 };
 
