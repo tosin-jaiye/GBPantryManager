@@ -6,6 +6,8 @@
 [![Material-UI](https://img.shields.io/badge/Material--UI-5.16.6-blue)](https://mui.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+**[🚀 Live Demo](https://gb-pantry-manager.vercel.app/)**
+
 A smart pantry inventory management system that helps you track your food items, monitor expiry dates, and reduce food waste. Built with Next.js, React, and Firebase.
 
 ## Features
