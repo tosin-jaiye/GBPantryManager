@@ -1,21 +1,29 @@
-import { initializeApp } from 'firebase/app';
+import { initializeApp, getApps } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
-// Your Firebase configuration
+// Firebase configuration from environment variables
 const firebaseConfig = {
-  apiKey: "AIzaSyC9lzjDW2BKOXiLit9nVH8eFUK3Y712r68",
-  authDomain: "pantry-892b9.firebaseapp.com",
-  projectId: "pantry-892b9",
-  storageBucket: "pantry-892b9.appspot.com",
-  messagingSenderId: "239627278680",
-  appId: "1:239627278680:web:59b05e7dbdce3474906d2d",
-  measurementId: "G-BML42X9EGB"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
 };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+// Initialize Firebase only on client-side
+function getFirebaseApp() {
+  if (getApps().length) {
+    return getApps()[0];
+  }
+  return initializeApp(firebaseConfig);
+}
+
+// Only initialize on client-side
+const app = typeof window !== 'undefined' ? getFirebaseApp() : null;
+const auth = app ? getAuth(app) : null;
+const db = app ? getFirestore(app) : null;
 
 export { auth, db };
