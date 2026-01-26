@@ -104,6 +104,12 @@ function MyApp({ Component, pageProps }) {
   const [isAuthLoaded, setIsAuthLoaded] = useState(false);
 
   useEffect(() => {
+    // Only run auth setup on client-side
+    if (typeof window === 'undefined' || !auth) {
+      setIsAuthLoaded(true);
+      return;
+    }
+
     // Set auth persistence to local storage
     setPersistence(auth, browserLocalPersistence)
       .then(() => {
@@ -122,6 +128,7 @@ function MyApp({ Component, pageProps }) {
       })
       .catch((error) => {
         console.error('Error setting auth persistence:', error);
+        setIsAuthLoaded(true); // Still mark as loaded even if persistence fails
       });
   }, []);
 
