@@ -47,7 +47,7 @@ Before you begin, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Goodluck07/GBPantryManager.git
+git clone https://github.com/tosin-jaiye/GBPantryManager.git
 cd GBPantryManager
 ```
 
@@ -223,8 +223,8 @@ This project is licensed under the MIT License.
 
 ## Author
 
-**Goodluck Badewole**
-- GitHub: [@Goodluck07](https://github.com/Goodluck07)
+**Tosin Badewole**
+- GitHub: [@tosin-jaiye](https://github.com/tosin-jaiye)
 
 ---
 
